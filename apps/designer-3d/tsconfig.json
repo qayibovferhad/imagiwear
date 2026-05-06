@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "paths": {
+      "@imagiwear/store": ["../../packages/store/src/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

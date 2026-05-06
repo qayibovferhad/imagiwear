@@ -1,0 +1,10 @@
+{
+  "latestErrorEvent": {
+    "code": "TYPE-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"npx tsc --project /home/cubics/Desktop/imagiwear/apps/designer-3d/node_modules/.federation/tsconfig.91e8986282b8a2a320e895a9e8387dd6.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "args": {
+      "cmd": "npx tsc --project /home/cubics/Desktop/imagiwear/apps/designer-3d/node_modules/.federation/tsconfig.91e8986282b8a2a320e895a9e8387dd6.json"
+    },
+    "timestamp": 1778072202812
+  }
+}

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "vite build && concurrently -n 'build,serve' -c 'cyan,white' 'vite build --watch' 'vite preview --port 3000'",
+    "dev": "vite --port 3000",
     "build": "vite build",
     "preview": "vite preview --port 3000",
     "start": "vite preview --port 3000",

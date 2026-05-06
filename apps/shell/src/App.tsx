@@ -40,7 +40,6 @@ export default function App() {
 
       {/* Main canvas — Designer 3D remote */}
       <main style={{ flex: 1, background: '#f3f4f6' }}>
-        <h1>hjksdfjk</h1>
         <Suspense fallback={<SceneLoader />}>
           <GarmentScene />
         </Suspense>

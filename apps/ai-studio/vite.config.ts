@@ -22,6 +22,9 @@ export default defineConfig({
   ],
   server: { port: 3002 },
   preview: { port: 3002 },
+  optimizeDeps: {
+    esbuildOptions: { target: 'esnext' },
+  },
   build: {
     target: 'esnext',
     minify: false,

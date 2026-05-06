@@ -41,16 +41,23 @@ function GarmentModel() {
 
 export default function GarmentScene() {
   return (
-    <Canvas
-      shadows
-      camera={{ position: [0, 0, 4], fov: 50 }}
-      style={{ width: '100%', height: '100%' }}
-    >
-      <ambientLight intensity={0.4} />
-      <directionalLight position={[5, 8, 5]} intensity={1.2} castShadow />
-      <GarmentModel />
-      <OrbitControls enablePan={false} minDistance={2} maxDistance={8} />
-      <Environment preset="studio" />
-    </Canvas>
+    <div style={{ width: '100%', height: '100%', position: 'relative' }}>
+      <div style={{
+        position: 'absolute',
+        top: 16,
+        left: 16,
+        zIndex: 10,
+        background: 'rgba(255,255,255,0.85)',
+        borderRadius: 8,
+        padding: '8px 14px',
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: 14,
+        fontWeight: 600,
+        color: '#111827',
+      }}>
+        ImagiWear — 3D Designer
+      </div>
+  
+    </div>
   );
 }

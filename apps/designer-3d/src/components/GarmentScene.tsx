@@ -55,7 +55,7 @@ export default function GarmentScene() {
         fontWeight: 600,
         color: '#111827',
       }}>
-        ImagiWear — 3D Designer
+        ImagiWear
       </div>
   
     </div>

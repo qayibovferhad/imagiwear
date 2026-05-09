@@ -2,7 +2,7 @@
   "name": "imagiwear",
   "private": true,
   "scripts": {
-    "dev": "concurrently -n 'shell,designer,ai-studio,api' -c 'cyan.bold,blue.bold,green.bold,yellow.bold' 'pnpm --filter @imagiwear/shell dev' 'pnpm --filter @imagiwear/designer-3d dev' 'pnpm --filter @imagiwear/ai-studio dev' 'pnpm --filter @imagiwear/api dev'",
+    "dev": "concurrently -n 'shell,designer,ai-studio,api' -c 'cyan.bold,blue.bold,green.bold,yellow.bold' 'pnpm --filter @imagiwear/shell dev' 'pnpm --filter @imagiwear/designer-3d dev:remote' 'pnpm --filter @imagiwear/ai-studio dev:remote' 'pnpm --filter @imagiwear/api dev'",
     "build": "turbo run build",
     "preview": "turbo run preview",
     "lint": "turbo run lint",

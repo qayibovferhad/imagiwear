@@ -1,10 +1,11 @@
 import { lazy, Suspense } from 'react';
 
-// Remotes are loaded at runtime via Module Federation — lazy is correct here.
-const GarmentScene = lazy(() => import('designer3d/GarmentScene'));
-const AIStudio = lazy(() => import('aiStudio/AIStudio'));
-
-console.log(GarmentScene,'GarmentScene');
+const GarmentScene = lazy(() =>
+  import('designer3d/GarmentScene').then(m => ({ default: m.default ?? m }))
+);
+const AIStudio = lazy(() =>
+  import('aiStudio/AIStudio').then(m => ({ default: m.default ?? m }))
+);
 
 function SceneLoader() {
   return (

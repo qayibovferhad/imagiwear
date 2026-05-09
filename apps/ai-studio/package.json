@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "vite --port 3002",
+    "dev:remote": "vite build && concurrently 'vite build --watch' 'vite preview --port 3002'",
     "dev:watch": "vite build --watch",
     "dev:serve": "vite preview --port 3002",
     "build": "vite build",

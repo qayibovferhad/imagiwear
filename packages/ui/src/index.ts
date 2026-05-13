@@ -14,3 +14,5 @@ export { ControlPanelCard } from './components/ControlPanelCard/ControlPanelCard
 export type { ControlPanelCardProps } from './components/ControlPanelCard/ControlPanelCard';
 
 export { cn } from './utils/cn';
+
+export { MfeErrorBoundary } from './components/MfeErrorBoundary/MfeErrorBoundary';

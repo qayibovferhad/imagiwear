@@ -1,12 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App';
+import AIStudio from './components/AIStudio';
 
 const root = document.getElementById('root');
-if (!root) throw new Error('#root element not found');
+if (!root) throw new Error('#root not found');
 
 createRoot(root).render(
   <StrictMode>
-    <App />
+    <AIStudio />
   </StrictMode>,
 );

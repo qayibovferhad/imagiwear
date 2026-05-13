@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { federation } from '@module-federation/vite';
+import { resolve } from 'path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -23,14 +24,21 @@ export default defineConfig({
         },
       },
       shared: {
-        react: { singleton: true, requiredVersion: false },
-        'react-dom': { singleton: true, requiredVersion: false },
-        'react/jsx-runtime': { singleton: true, requiredVersion: false },
-        zustand: { singleton: true, requiredVersion: false },
-        '@imagiwear/store': { singleton: true, requiredVersion: false },
+        react: { singleton: true, requiredVersion: '*' },
+        'react-dom': { singleton: true, requiredVersion: '*' },
+        'react/jsx-runtime': { singleton: true, requiredVersion: '*' },
+        zustand: { singleton: true, requiredVersion: '*' },
+        '@imagiwear/store': { singleton: true, requiredVersion: '*' },
       },
     }),
   ],
+  resolve: {
+    alias: {
+      '@shell': resolve(__dirname, './src'),
+      // packages/ui uses @/ internally — this lets the shell resolve those imports
+      '@': resolve(__dirname, '../../packages/ui/src'),
+    },
+  },
   server: { port: 3000 },
   preview: { port: 3000 },
   optimizeDeps: {

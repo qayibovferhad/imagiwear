@@ -1,16 +1,7 @@
 import type { Request, Response, NextFunction } from 'express';
+import type { AuthBody } from '@imagiwear/types';
 import { User } from '../models/User';
 import { signToken } from '../utils/jwt';
-
-interface RegisterBody {
-  email: string;
-  password: string;
-}
-
-interface LoginBody {
-  email: string;
-  password: string;
-}
 
 export async function register(
   req: Request,
@@ -18,7 +9,7 @@ export async function register(
   next: NextFunction,
 ): Promise<void> {
   try {
-    const { email, password } = req.body as RegisterBody;
+    const { email, password } = req.body as AuthBody;
 
     if (!email || !password) {
       res.status(400).json({ error: 'email and password are required' });
@@ -53,7 +44,7 @@ export async function login(
   next: NextFunction,
 ): Promise<void> {
   try {
-    const { email, password } = req.body as LoginBody;
+    const { email, password } = req.body as AuthBody;
 
     if (!email || !password) {
       res.status(400).json({ error: 'email and password are required' });

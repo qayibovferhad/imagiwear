@@ -8,6 +8,7 @@ export default defineConfig({
     federation({
       name: 'aiStudio',
       filename: 'remoteEntry.js',
+      dts: false,
       exposes: {
         './AIStudio': './src/components/AIStudio',
       },

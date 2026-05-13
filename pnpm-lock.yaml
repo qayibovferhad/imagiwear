@@ -63,6 +63,9 @@ importers:
 
   apps/api:
     dependencies:
+      '@imagiwear/types':
+        specifier: workspace:*
+        version: link:../../packages/types
       bcryptjs:
         specifier: ^2.4.3
         version: 2.4.3
@@ -211,6 +214,15 @@ importers:
       '@types/react':
         specifier: ^18.3.0
         version: 18.3.28
+      typescript:
+        specifier: ^5.5.0
+        version: 5.9.3
+
+  packages/types:
+    devDependencies:
+      '@biomejs/biome':
+        specifier: ^1.8.0
+        version: 1.9.4
       typescript:
         specifier: ^5.5.0
         version: 5.9.3

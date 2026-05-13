@@ -8,6 +8,7 @@ export default defineConfig({
     federation({
       name: 'designer3d',
       filename: 'remoteEntry.js',
+      dts: false,
       exposes: {
         './GarmentScene': './src/components/GarmentScene',
       },

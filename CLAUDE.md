@@ -38,6 +38,8 @@ After making a change to a remote: wait for `built in Xms` in the terminal, then
 
 **Ports:** shell `:3000` · designer-3d `:3001` · ai-studio `:3002` · api `:4000`
 
+All four apps are a **Vite + React** stack. The README mentions Next.js — that is outdated; the shell is plain Vite.
+
 ### Module Federation
 
 Shell is the MF host (`@module-federation/vite`). Remotes expose:
@@ -52,6 +54,12 @@ const GarmentScene = lazy(() =>
 ```
 The `.then(m => ({ default: m.default ?? m }))` wrapper is required — `@module-federation/vite` can return a non-standard module shape that breaks `React.lazy` without it.
 
+Remote entry URLs default to `http://localhost:3001` / `http://localhost:3002`. Override for other environments with:
+```
+VITE_DESIGNER_REMOTE_URL=https://…
+VITE_AI_STUDIO_REMOTE_URL=https://…
+```
+
 Remote TypeScript types are declared in `apps/shell/types/remotes.d.ts`.
 
 All MF shared singletons: `react`, `react-dom`, `react/jsx-runtime`, `zustand`, `@imagiwear/store`. Adding a new shared package requires updating `shared` in every app's `vite.config.ts`.
@@ -65,13 +73,23 @@ import { useGarmentStore } from '@imagiwear/store';
 // currentTextureUrl, garmentColor, setTextureUrl, setGarmentColor, reset
 ```
 
-State flow: AIStudio generates a Pollinations.ai URL → calls `setTextureUrl(url)` → GarmentScene reads `currentTextureUrl` and applies it as a Three.js texture.
+The package exports raw TypeScript source (`"main": "./src/index.ts"`) — there is no build step for this package.
+
+State flow: AIStudio generates a Pollinations.ai image URL (synchronous — just URL construction, no async fetch) → calls `setTextureUrl(url)` → GarmentScene reads `currentTextureUrl` and applies it as a Three.js texture via `useLoader(THREE.TextureLoader, url)`. `TexturedGarment` must be inside a `<Suspense>` boundary because `useLoader` suspends.
 
 ### API (`apps/api`)
 
-Express + MongoDB (Mongoose) + JWT. Env vars validated at startup via `src/config/env.ts` — missing `MONGO_URI` or `JWT_SECRET` crashes immediately. Copy `apps/api/.env.example` to `apps/api/.env` before first run.
+Express + MongoDB (Mongoose) + JWT. Runs via `tsx watch src/index.ts` in dev (no compile step). Env vars validated at startup via `src/config/env.ts` — missing `MONGO_URI` or `JWT_SECRET` crashes immediately. Copy `apps/api/.env.example` to `apps/api/.env` before first run.
 
 Route structure: `src/routes/index.ts` → `auth.routes.ts` / `design.routes.ts` → controllers. Auth middleware at `src/middleware/auth.ts` validates JWT via `verifyToken()`.
+
+| Method | Path                   | Auth | Description           |
+|--------|------------------------|------|-----------------------|
+| GET    | /health                | —    | Health check          |
+| POST   | /api/auth/register     | —    | Create user account   |
+| POST   | /api/auth/login        | —    | Issue JWT             |
+| POST   | /api/designs/generate  | JWT  | Trigger AI generation |
+| GET    | /api/designs           | JWT  | List user designs     |
 
 ### Adding a new MFE remote
 
@@ -83,6 +101,6 @@ Route structure: `src/routes/index.ts` → `auth.routes.ts` / `design.routes.ts`
 
 ## Tooling
 
-- **Biome** handles both lint and format (no ESLint/Prettier)
+- **Biome** handles both lint and format (no ESLint/Prettier) — single quotes, 2-space indent, 100-char line width
 - **Turborepo** orchestrates builds — `type-check` depends on `^build` so packages must be built first
 - **pnpm workspaces** — workspace packages referenced as `workspace:*`

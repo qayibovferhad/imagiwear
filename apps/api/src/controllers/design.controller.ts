@@ -1,10 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
+import type { GenerateBody } from '@imagiwear/types';
 import type { AuthRequest } from '../middleware/auth';
-
-interface GenerateBody {
-  prompt: string;
-  color?: string;
-}
 
 export async function generateDesign(
   req: Request,

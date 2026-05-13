@@ -1,16 +1,8 @@
 import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
+import type { GarmentActions, GarmentState } from '@imagiwear/types';
 
-export interface GarmentState {
-  currentTextureUrl: string | null;
-  garmentColor: string;
-}
-
-export interface GarmentActions {
-  setTextureUrl: (url: string | null) => void;
-  setGarmentColor: (color: string) => void;
-  reset: () => void;
-}
+export type { GarmentActions, GarmentState } from '@imagiwear/types';
 
 const initialState: GarmentState = {
   currentTextureUrl: null,

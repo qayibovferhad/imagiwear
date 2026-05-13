@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cyber dark theme — mapped to shadcn's CSS variable names */
+    --background: 249 11% 6%;        /* #0a0a0f  surface base     */
+    --foreground: 210 40% 98%;       /* #f8fafc  content primary  */
+
+    --card: 240 9% 10%;              /* #111118  surface elevated */
+    --card-foreground: 210 40% 98%;
+
+    --popover: 240 9% 13%;           /* #1c1c27  surface overlay  */
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 181 100% 50%;         /* #00f5ff  cyber cyan       */
+    --primary-foreground: 249 11% 6%;
+
+    --secondary: 240 9% 13%;         /* #1c1c27                   */
+    --secondary-foreground: 215 20% 65%; /* #94a3b8               */
+
+    --muted: 240 9% 10%;             /* #111118                   */
+    --muted-foreground: 215 14% 34%; /* #475569                   */
+
+    --accent: 262 83% 58%;           /* #7c3aed  cyber purple     */
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 240 14% 20%;           /* #2a2a3d  surface border   */
+    --input: 240 14% 20%;
+    --ring: 181 100% 50%;            /* cyber cyan for focus rings */
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { ControlPanelCard } from './ControlPanelCard';
-import { Button } from '../ui/button';
+import { Button } from './ui/button';
 
 const meta = {
   title: 'UI/ControlPanelCard',

@@ -1,18 +1,46 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "jsx": "react-jsx",
+    "target": "ES2017",
+    "jsx": "preserve",
     "module": "ESNext",
-    "types": ["vite/client"],
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
     "baseUrl": ".",
     "paths": {
-      "@shell/*": ["./src/*"],
-      "@imagiwear/store": ["../../packages/store/src/index.ts"],
-      "@imagiwear/types": ["../../packages/types/src/index.ts"],
-      "@imagiwear/ui": ["../../packages/ui/src/index.ts"],
-      "@imagiwear/api-client": ["../../packages/api-client/src/index.ts"],
-      "@/*": ["../../packages/ui/src/*"]
-    }
+      "@shell/*": [
+        "./src/*"
+      ],
+      "@imagiwear/store": [
+        "../../packages/store/src/index.ts"
+      ],
+      "@imagiwear/types": [
+        "../../packages/types/src/index.ts"
+      ],
+      "@imagiwear/ui": [
+        "../../packages/ui/src/index.ts"
+      ],
+      "@imagiwear/api-client": [
+        "../../packages/api-client/src/index.ts"
+      ],
+      "@/*": [
+        "../../packages/ui/src/*"
+      ]
+    },
+    "allowJs": true,
+    "incremental": true
   },
-  "include": ["src", "types", "vite.config.ts"]
+  "include": [
+    "next.config.ts",
+    "src",
+    "types",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next"
+  ]
 }

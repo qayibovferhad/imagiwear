@@ -2,7 +2,12 @@ import react from '@vitejs/plugin-react';
 import { federation } from '@module-federation/vite';
 import { defineConfig } from 'vite';
 
+// Absolute base URL so chunks load from the remote origin (3001) instead of
+// being resolved against the host shell's origin (3000) → 404.
+const REMOTE_BASE = process.env.DESIGNER_3D_BASE ?? 'http://localhost:3001/';
+
 export default defineConfig({
+  base: REMOTE_BASE,
   plugins: [
     react(),
     federation({

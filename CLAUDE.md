@@ -19,10 +19,10 @@ pnpm --filter @imagiwear/api dev
 
 ## Dev workflow — Module Federation constraint
 
-MFE remotes (`designer-3d`, `ai-studio`) **cannot** use `vite dev` when consumed by the shell — the shell's browser caches module URLs from the dev server and F5 won't pick up changes. Use `dev:remote` instead:
+The shell is **Next.js** (`next dev`). MFE remotes (`designer-3d`, `ai-studio`) are still **Vite**-based and must use `dev:remote` — Vite's dev server caches module URLs and F5 won't pick up changes:
 
 ```bash
-pnpm dev   # runs shell in vite dev + remotes in dev:remote + api in dev
+pnpm dev   # next dev for shell + dev:remote for remotes + api in dev
 ```
 
 `dev:remote` = `vite build && concurrently 'vite build --watch' 'vite preview --port <N>'`
@@ -38,31 +38,46 @@ After making a change to a remote: wait for `built in Xms` in the terminal, then
 
 **Ports:** shell `:3000` · designer-3d `:3001` · ai-studio `:3002` · api `:4000`
 
-All four apps are a **Vite + React** stack. The README mentions Next.js — that is outdated; the shell is plain Vite.
+- **Shell** — Next.js 15 App Router (`apps/shell`). FSD widget layout in `src/widgets/`.
+- **Remotes** — Vite + React (`apps/designer-3d`, `apps/ai-studio`).
+- **API** — Express + MongoDB (`apps/api`).
+
+### Shell — Next.js App Router
+
+Entry: `src/app/layout.tsx` → `src/app/page.tsx`
+
+- `layout.tsx` is a **Server Component** — imports global CSS, sets `<html>/<body>`
+- `page.tsx` is a **Server Component** — assembles the studio layout grid
+- Any component that uses React state, effects, Zustand, or browser APIs must have `'use client'` at the top
+- CSS variables and Tailwind base styles come from `@/styles/globals.css` (imported in `layout.tsx`)
 
 ### Module Federation
 
-Shell is the MF host (`@module-federation/vite`). Remotes expose:
+Shell is the MF host (`@module-federation/nextjs-mf`). Remotes expose:
 - `designer3d/GarmentScene` ← `apps/designer-3d`
 - `aiStudio/AIStudio` ← `apps/ai-studio`
 
-Shell consumes them with:
+Remotes are consumed in Client Components only — `React.lazy` does not work in Server Components:
+
 ```tsx
+// src/widgets/GarmentSceneLoader/GarmentSceneLoader.tsx
+'use client';
 const GarmentScene = lazy(() =>
   import('designer3d/GarmentScene').then(m => ({ default: m.default ?? m }))
 );
 ```
-The `.then(m => ({ default: m.default ?? m }))` wrapper is required — `@module-federation/vite` can return a non-standard module shape that breaks `React.lazy` without it.
 
-Remote entry URLs default to `http://localhost:3001` / `http://localhost:3002`. Override for other environments with:
+Remote entry URLs default to `http://localhost:3001` / `http://localhost:3002`. Override with:
 ```
-VITE_DESIGNER_REMOTE_URL=https://…
-VITE_AI_STUDIO_REMOTE_URL=https://…
+NEXT_PUBLIC_DESIGNER_REMOTE_URL=https://…
+NEXT_PUBLIC_AI_STUDIO_REMOTE_URL=https://…
 ```
+
+Note: env vars for Next.js must be prefixed `NEXT_PUBLIC_` to be available in the browser bundle.
 
 Remote TypeScript types are declared in `apps/shell/types/remotes.d.ts`.
 
-All MF shared singletons: `react`, `react-dom`, `react/jsx-runtime`, `zustand`, `@imagiwear/store`. Adding a new shared package requires updating `shared` in every app's `vite.config.ts`.
+MF shared singletons configured in `next.config.ts`: `react`, `react-dom`, `react/jsx-runtime`, `zustand`, `@imagiwear/store`. Adding a new shared package requires updating `shared` in `next.config.ts` AND in every Vite remote's `vite.config.ts`.
 
 ### Shared store (`packages/store`)
 
@@ -75,7 +90,7 @@ import { useGarmentStore } from '@imagiwear/store';
 
 The package exports raw TypeScript source (`"main": "./src/index.ts"`) — there is no build step for this package.
 
-State flow: AIStudio generates a Pollinations.ai image URL (synchronous — just URL construction, no async fetch) → calls `setTextureUrl(url)` → GarmentScene reads `currentTextureUrl` and applies it as a Three.js texture via `useLoader(THREE.TextureLoader, url)`. `TexturedGarment` must be inside a `<Suspense>` boundary because `useLoader` suspends.
+State flow: `StudioPanel` generates a Pollinations.ai image URL → calls `setTextureUrl(url)` → `GarmentScene` reads `currentTextureUrl` and applies it as a Three.js texture.
 
 ### API (`apps/api`)
 
@@ -95,9 +110,9 @@ Route structure: `src/routes/index.ts` → `auth.routes.ts` / `design.routes.ts`
 
 1. Create `apps/my-remote/` with `vite.config.ts` using `federation({ name, filename: 'remoteEntry.js', exposes, shared })` — mirror the shared config from existing remotes
 2. Add `dev:remote` script to the new app's `package.json`
-3. Add the remote to shell's `vite.config.ts` under `remotes`
+3. Add the remote to shell's `next.config.ts` under `remotes`
 4. Declare types in `apps/shell/types/remotes.d.ts`
-5. Consume in shell with `lazy(() => import('myRemote/MyComp').then(m => ({ default: m.default ?? m })))`
+5. Consume in a `'use client'` component with `lazy(() => import('myRemote/MyComp').then(m => ({ default: m.default ?? m })))`
 
 ## Tooling
 

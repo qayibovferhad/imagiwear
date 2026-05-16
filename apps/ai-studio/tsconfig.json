@@ -5,7 +5,9 @@
     "module": "ESNext",
     "types": ["vite/client"],
     "paths": {
-      "@imagiwear/store": ["../../packages/store/src/index.ts"]
+      "@imagiwear/store": ["../../packages/store/src/index.ts"],
+      "@imagiwear/ui": ["../../packages/ui/src/index.ts"],
+      "@/*": ["../../packages/ui/src/*"]
     }
   },
   "include": ["src", "vite.config.ts"]

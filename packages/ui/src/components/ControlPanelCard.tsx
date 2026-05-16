@@ -5,8 +5,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from '../ui/card';
-import { cn } from '../../utils/cn';
+} from './ui/card';
+import { cn } from '../utils/cn';
 
 export interface ControlPanelCardProps {
   title: string;

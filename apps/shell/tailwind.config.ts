@@ -67,7 +67,17 @@ export default {
       },
       boxShadow: {
         'glow-cyan': '0 0 20px rgba(0, 245, 255, 0.3), 0 0 40px rgba(0, 245, 255, 0.1)',
+        'glow-purple': '0 0 20px rgba(124, 58, 237, 0.4)',
         'glow-sm': '0 0 8px rgba(0, 245, 255, 0.2)',
+      },
+      keyframes: {
+        'cyber-sweep': {
+          '0%':   { backgroundPosition: '200% center' },
+          '100%': { backgroundPosition: '-200% center' },
+        },
+      },
+      animation: {
+        'cyber-sweep': 'cyber-sweep 2s linear infinite',
       },
     },
   },

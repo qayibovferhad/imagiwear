@@ -2,6 +2,7 @@ import { Component, Suspense } from 'react';
 import type { ReactNode, ErrorInfo } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment, OrbitControls } from '@react-three/drei';
+import { useGarmentStore } from '@imagiwear/store';
 import TShirtModel from './TShirtModel';
 
 function SceneFallback() {
@@ -34,8 +35,10 @@ class SceneErrorBoundary extends Component<
 }
 
 export default function GarmentScene() {
+  const isPlacingStripe = useGarmentStore((s) => s.isPlacingStripe);
+
   return (
-    <div style={{ width: '100%', height: '100%', background: '#0a0a0f' }}>
+    <div style={{ width: '100%', height: '100%', background: '#0a0a0f', cursor: isPlacingStripe ? 'crosshair' : 'default' }}>
       <Canvas camera={{ position: [0, 1.2, 3.2], fov: 35 }} shadows>
         <ambientLight intensity={0.6} />
         <directionalLight position={[4, 6, 4]} intensity={1.0} castShadow />
@@ -49,6 +52,7 @@ export default function GarmentScene() {
         </SceneErrorBoundary>
 
         <OrbitControls
+          enabled={!isPlacingStripe}
           enablePan={false}
           minDistance={1.8}
           maxDistance={6}

@@ -1,0 +1,5 @@
+# Drop GLB assets here:
+# - tshirt.glb        → garmentType 'TSHIRT'
+# - long_sleeve.glb   → garmentType 'LONG_SLEEVE'
+# - sweatshirt.glb    → garmentType 'SWEATSHIRT'
+# Paths are referenced from apps/designer-3d/src/components/TShirtModel.tsx.

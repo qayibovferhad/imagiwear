@@ -1,3 +1,5 @@
+'use client';
+
 import dynamic from 'next/dynamic';
 import type { FC } from 'react';
 import { MfeErrorBoundary } from '@imagiwear/ui';
